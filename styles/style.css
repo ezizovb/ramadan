@@ -1,0 +1,285 @@
+:root{
+      --card-bg: rgba(255, 255, 255, 0.068);
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --muted: rgba(15, 23, 42, 0.65);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+      --radius: 18px;
+
+      /* Фон: поменяй URL на свой */
+      --bg-url: url("../imgs/d7b08a0b-c2df-40e1-a459-f37c93c1e92e.jpg");
+      /* Сила блюра фона */
+      --bg-blur: 10px;
+      /* Затемнение/высветление под читаемость */
+      --bg-overlay: rgba(255, 255, 255, 0.308);
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: #fff;
+    }
+
+    /* Фоновая картинка с blur */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-url);
+      background-size: cover;
+      background-position: center;
+      filter: blur(var(--bg-blur));
+      transform: scale(1.05);
+      z-index: -2;
+    }
+    body::after{
+      content:"";
+      position: fixed;
+      inset: 0;
+      background: var(--bg-overlay);
+      z-index: -1;
+    }
+
+    .wrap{
+      max-width: 980px;
+      padding: 20px 14px 36px;
+      margin: 0 auto;
+    }
+
+    header{
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .brand h1{
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+    .brand p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .controls{
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .control{
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input[type="date"]{
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.384);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+    input[type="date"]:focus{
+      border-color: rgba(37, 99, 235, 0.35);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+    }
+
+    .card{
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .today{
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .today-left{
+      display: grid;
+      gap: 8px;
+    }
+    .today-title{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: baseline;
+    }
+    .today-title .big{
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .today-title .clock{
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+      color: rgba(37, 99, 235, 0.95);
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .times{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .timebox{
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.301);
+      display: grid;
+      gap: 6px;
+      min-height: 74px;
+    }
+    .timebox .label{
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .timebox .value{
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.4px;
+    }
+
+    .today-right{
+      border-left: 1px solid var(--border);
+      padding-left: 14px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.432);
+      font-size: 13px;
+      color: var(--text);
+      width: fit-content;
+      max-width: 100%;
+    }
+    .pill b{
+      font-variant-numeric: tabular-nums;
+    }
+
+    .divider{
+      height: 12px;
+    }
+
+    .table-card{
+      padding: 0;
+    }
+    .table-head{
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .table-head h2{
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .table-head .hint{
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .table-wrap{
+      width: 100%;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px; /* чтобы на мобилках было горизонтальное скролл-окно */
+      font-variant-numeric: tabular-nums;
+    }
+    thead th{
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.301);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      padding: 12px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    tbody td{
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      padding: 12px 12px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    tbody tr:hover td{
+      background: rgba(37, 99, 235, 0.05);
+    }
+    .td-date{
+      font-weight: 700;
+    }
+    .td-imsak{ font-weight: 800; }
+    .td-iftar{ font-weight: 800; }
+
+    .note{
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* Адаптив */
+    @media (max-width: 760px){
+      .today{
+        grid-template-columns: 1fr;
+      }
+      .today-right{
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+      .times{
+        grid-template-columns: 1fr;
+      }
+      .brand h1{ font-size: 18px; }
+    }
+
+    #countdown{
+        color: seagreen;
+    }

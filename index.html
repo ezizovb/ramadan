@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraza график (Aşgabat) — 2026</title>
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+    <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Oraza график (Aşgabat) — 2026</h1>
+        <p>Главные времена: <b>Agyz beklenýan wagty</b> и <b>Agyz açar wagty</b></p>
+      </div>
+
+      <div class="controls">
+        <label class="control">
+          Выбрать дату
+          <input id="datePicker" type="date" />
+        </label>
+      </div>
+    </header>
+
+    <section class="card today" aria-live="polite">
+      <div class="today-left">
+        <div class="today-title">
+          <div class="big" id="todayText">Сегодня</div>
+          <div class="clock" id="clock">--:--:--</div>
+        </div>
+
+        <div class="sub" id="statusText">
+          Загрузка расписания…
+        </div>
+
+        <div class="times">
+          <div class="timebox">
+            <div class="label">Agyz beklenýan wagty</div>
+            <div class="value" id="imsakValue">--:--</div>
+          </div>
+          <div class="timebox">
+            <div class="label">Agyz açar wagty</div>
+            <div class="value" id="iftarValue">--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="today-right">
+        <div class="pill">Выбранная дата: <b id="pickedLabel">—</b></div>
+        <div class="pill">Статус: <span id="fastStatus">—</span></div>
+        <div class="pill">До события: <b class="reverse_time" id="countdown">—</b></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+<section>
+         <div class="card info-card">
+          <h2>Agyz beklenende okalýan doga:</h2>
+          <p>Newwýtu en esume sawme şehra ramezane minel-fejri ilel-magribi halisal lillähi tagala Allahu ekber.</p>
+        
+          <h2>Agyz açylanda okalýan doga:</h2>
+          <p>Allahümme leke sumtu we bike ämentu we alä rizkyke aftratu we lisawmi gadin neweýtu fagfirli ýa gaffaru mä kaddemtu we mä ahhertu Birahmetike ýä Erhamer-rahymin.</p>
+        
+        
+        </div>
+</section>
+    <section class="card table-card">
+      <div class="table-head">
+        <h2>Таблица</h2>
+        <p class="hint">Скролл по горизонтали на телефоне</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Agyz beklenýan wagty</th>
+              <th>Agyz açar wagty</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="note">
+    </p>
+  </div>
+    <script src="./script/main.js"></script>
+</body>
+</html>
